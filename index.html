@@ -25,6 +25,8 @@ textarea{min-height:90px}label{font-size:13px;font-weight:700}.muted{color:var(-
 .hidden{display:none!important}.modal{position:fixed;inset:0;background:#0008;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
 .modalbox{background:white;border-radius:15px;max-width:600px;width:100%;max-height:90vh;overflow:auto;padding:18px}.modalbox img{max-width:100%;max-height:300px;object-fit:contain}
 .small{font-size:12px}footer{text-align:center;padding:25px;color:var(--muted)}a{color:var(--g)}hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+
+.terms-panel{padding:0;overflow:hidden}.terms-header{background:var(--g);color:#fff;padding:24px 18px;text-align:center}.terms-header h1{margin:0 0 5px;font-size:27px}.terms-header p{margin:0;color:#e6f4ee;font-size:14px}.terms-content{padding:22px;line-height:1.65;color:#24332d}.terms-content h2{color:var(--g);font-size:19px;margin:25px 0 8px}.terms-content h2:first-of-type{margin-top:12px}.terms-content p,.terms-content li{margin-top:7px}.terms-content ul{padding-left:22px}.terms-content .notice{background:#fff8df;border-left:4px solid var(--gold);padding:12px 14px;border-radius:7px}.terms-back{margin-top:22px;background:var(--g);color:#fff;border:0;padding:10px 16px;border-radius:8px;font-weight:bold}.terms-content a{color:var(--g)}@media(max-width:520px){.terms-content{padding:16px}.terms-header h1{font-size:23px}}
 </style>
 </head>
 <body>
@@ -34,7 +36,7 @@ textarea{min-height:90px}label{font-size:13px;font-weight:700}.muted{color:var(-
  <nav>
   <button onclick="showSection('home')">Home</button><button onclick="showSection('account')">My Account</button>
   <button onclick="showSection('sell')">Sell</button><button onclick="showSection('mine')">My Listings</button>
-  <button onclick="showSection('favourites')">Favourites</button><button onclick="showSection('admin')">Admin</button>
+  <button onclick="showSection('favourites')">Favourites</button><button onclick="showSection('terms')">Terms</button><button onclick="showSection('admin')">Admin</button>
  </nav>
 </header>
 <main>
@@ -80,8 +82,85 @@ textarea{min-height:90px}label{font-size:13px;font-weight:700}.muted{color:var(-
  <section id="mine" class="section hidden"><div class="panel"><h2>My Seller Dashboard</h2><p class="muted">Your own listings appear here. You can edit or delete them.</p></div><div id="myListings" class="listing-grid"></div></section>
  <section id="favourites" class="section hidden"><div class="panel"><h2>Favourites</h2><p class="muted">Saved on this device/browser.</p></div><div id="favListings" class="listing-grid"></div></section>
  <section id="admin" class="section hidden"><div class="panel"><h2>Admin Dashboard</h2><p id="adminMessage" class="muted">Admin account required.</p><div id="adminStats" class="grid"></div></div><div id="adminReports"></div><div id="adminListings"></div><div id="adminProfiles"></div></section>
+
+ <section id="terms" class="section hidden">
+  <div class="panel terms-panel">
+   <header class="terms-header"><h1>ZedLink — Terms of Use</h1><p>Zambia connects here</p></header>
+   <div class="terms-content"><p><strong>Last updated:</strong> 1 December 2026</p>
+    <p>Welcome to ZedLink. These Terms of Use explain the basic rules for accessing and using the ZedLink marketplace. By creating an account, browsing listings, or using the site, you agree to these terms. If you do not agree, please do not use ZedLink.</p>
+
+    <h2>1. What ZedLink does</h2>
+    <p>ZedLink is an online marketplace intended to help people in Zambia discover listings and connect with buyers and sellers. ZedLink provides a platform for users to publish listings and communicate. Unless expressly stated otherwise, ZedLink is not the seller, buyer, agent, broker, or party to transactions between users.</p>
+
+    <h2>2. Accounts and account security</h2>
+    <ul>
+      <li>You must provide information that is accurate and keep your account details up to date.</li>
+      <li>You are responsible for activity carried out through your account and for keeping your password secure.</li>
+      <li>Do not share your password or verification codes. Contact ZedLink if you believe your account has been accessed without permission.</li>
+      <li>You must not create accounts to impersonate another person or mislead other users.</li>
+    </ul>
+
+    <h2>3. Rules for listings</h2>
+    <p>You may only post listings that you are authorised to offer. Listing descriptions, prices, locations, photos, availability, and contact details must be truthful and not misleading. You must have the right to use any photos or other material you upload.</p>
+    <p>Do not post illegal goods or services, stolen or counterfeit items, fraudulent offers, prohibited items, or content that infringes another person's rights. Do not post duplicate, deceptive, abusive, or irrelevant listings. ZedLink may remove or restrict listings that appear to breach these terms or applicable law.</p>
+
+    <h2>4. Buyer responsibilities</h2>
+    <ul>
+      <li>Check the item, ownership, condition, price, location, and seller details before agreeing to buy or rent.</li>
+      <li>Ask questions and arrange safe, appropriate inspections where relevant.</li>
+      <li>Do not send money until you are comfortable that the offer and seller are genuine.</li>
+      <li>Keep records of communications and payment arrangements.</li>
+    </ul>
+
+    <h2>5. Seller responsibilities</h2>
+    <ul>
+      <li>Describe items and properties accurately, including defects or important limitations.</li>
+      <li>Only advertise items, property, vehicles, land, or services you are legally entitled to offer.</li>
+      <li>Respond honestly to enquiries and update or remove listings that are no longer available.</li>
+      <li>Do not request or collect another person's passwords, PINs, or one-time security codes.</li>
+    </ul>
+
+    <h2>6. Payments and transactions</h2>
+    <p>Unless a specific ZedLink feature clearly says otherwise, buyers and sellers arrange payment directly with each other. ZedLink does not collect, hold, transfer, guarantee, or verify payments between users. ZedLink is not responsible for payment disputes, non-delivery, counterfeit goods, or a party failing to complete a transaction.</p>
+    <p>Never disclose your MTN Mobile Money PIN, banking PIN, password, or one-time code to anyone. Verify payment in your own official account before releasing goods or property access. Be cautious of payment screenshots and messages claiming that a payment is pending.</p>
+
+    <h2>7. Communication and personal safety</h2>
+    <p>Use care when communicating with people you meet through the marketplace. Avoid sharing unnecessary personal or financial information. When meeting someone, consider a public place, tell someone you trust, and do not attend a meeting if you feel unsafe. Report suspicious behaviour through the reporting feature where available.</p>
+
+    <h2>8. Seller profiles and verification</h2>
+    <p>Profile information is supplied by users. A verified badge, where displayed, indicates only that ZedLink has applied its current verification process to that profile. It is not a guarantee of a person's identity, honesty, solvency, ownership, product quality, or transaction safety. Buyers should make their own checks.</p>
+
+    <h2>9. Reviews and reports</h2>
+    <p>Reviews must be based on genuine experiences and must not contain threats, harassment, private information, false statements, or abusive content. Reports should be made honestly and in good faith. ZedLink may review reports and take action, but does not promise to investigate or resolve every dispute.</p>
+
+    <h2>10. Prohibited conduct</h2>
+    <p>You must not misuse the site, interfere with its operation, attempt unauthorised access, upload malicious code, scrape data without permission, manipulate reviews, spam users, harass others, or use ZedLink for fraud or any unlawful purpose.</p>
+
+    <h2>11. Privacy</h2>
+    <p>ZedLink uses information you provide, such as account, profile, listing, and contact details, to operate the marketplace and its features. Some information you choose to add to a public listing or seller profile may be visible to other visitors. Do not publish information you do not want made public.</p>
+    <p>ZedLink may rely on service providers, including hosting, authentication, database, and image-storage providers, to operate the site. Their services may process information on ZedLink's behalf under their own terms and privacy practices. You should review those providers' notices where appropriate.</p>
+    <p>Take care when sharing another person's information. ZedLink may retain or disclose information where reasonably necessary to operate the service, protect users, address abuse, comply with legal obligations, or enforce these terms. Contact ZedLink through the contact details made available on the website for privacy questions or requests.</p>
+
+    <h2>12. Intellectual property and user content</h2>
+    <p>You retain rights you have in content you upload. By posting content, you give ZedLink permission to host, store, display, and use it as reasonably necessary to operate, promote, and improve the marketplace. You confirm that you have the rights needed to grant this permission. ZedLink's name, branding, and site design may not be copied or used without permission.</p>
+
+    <h2>13. Availability and disclaimers</h2>
+    <p>ZedLink is provided on an “as available” basis. We do not guarantee uninterrupted access, error-free operation, the accuracy of user listings, or that a listing or user will remain available. To the extent permitted by applicable law, ZedLink disclaims warranties that are not expressly stated in these terms.</p>
+
+    <h2>14. Liability and indemnity</h2>
+    <p>To the extent permitted by applicable law, ZedLink is not liable for losses arising from dealings between users, inaccurate user content, payment arrangements, goods or services offered by users, or temporary service interruptions. Nothing in these terms excludes liability that cannot lawfully be excluded. You are responsible for losses or claims caused by your breach of these terms or misuse of the service, to the extent permitted by law.</p>
+
+    <h2>15. Suspension, changes, and applicable law</h2>
+    <p>ZedLink may remove content, suspend accounts, or restrict access where reasonably necessary to protect users, maintain the service, or address a breach of these terms. We may update these terms from time to time by publishing a revised version on this page. Continued use after an update means you accept the revised terms.</p>
+    <p>These terms are intended for use of ZedLink in Zambia and are subject to the applicable laws of Zambia. Any dispute will be handled by the courts or other bodies with lawful jurisdiction, subject to applicable consumer and other legal protections.</p>
+
+    <p class="notice"><strong>Important:</strong> ZedLink is a connection platform, not a guarantee that a buyer, seller, listing, product, property, or payment is genuine. Always make your own checks and protect your personal and financial information.</p>
+    <button class="terms-back" type="button" onclick="showSection('home')">← Back to ZedLink</button>
+   </div>
+  </div>
+ </section>
 </main>
-<footer>ZedLink · Zambia connects here<br><a href="terms.html">Terms of Use</a> · <span class="small">Meet safely, verify goods before paying, and never share your PIN.</span></footer>
+<footer>ZedLink · Zambia connects here<br><a href="#terms" onclick="showSection('terms');return false;">Terms of Use</a> · <span class="small">Meet safely, verify goods before paying, and never share your PIN.</span></footer>
 <div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="modalbox" id="modalContent"></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
