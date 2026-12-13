@@ -4,49 +4,124 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#087f5b">
-<meta name="description" content="Buy, sell and discover products across Zambia on ZedLink.">
+<meta name="description" content="Buy, sell and discover products, property, vehicles and more across Zambia on ZedLink.">
 <title>ZedLink — Zambia Connects Here</title>
 <style>
-:root{--g:#087f5b;--gd:#06543d;--gold:#f2c14e;--bg:#f4f7f5;--ink:#18231e;--muted:#68756e;--line:#dce5df}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:var(--g);color:white;padding:14px max(16px,calc((100% - 1100px)/2));position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0002}
-.brand{font-weight:900;font-size:25px}.brand span{color:var(--gold)}header p{margin:0;font-size:12px}
-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}button,.btn{border:0;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer;background:var(--g);color:white;text-decoration:none;display:inline-block}
-nav button{background:#ffffff20;color:white;border:1px solid #ffffff35;padding:8px 10px}button.secondary{background:#e8f2ec;color:var(--gd)}button.gold{background:var(--gold);color:#322600}button.danger{background:#b42318}button:disabled{opacity:.55;cursor:not-allowed}
-main{max-width:1100px;margin:18px auto;padding:0 14px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:15px;box-shadow:0 2px 7px #172b1b08}
-.panel h2,.panel h3{margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8cf;border-radius:9px;background:#fff;font:inherit}
-textarea{min-height:90px}label{font-size:13px;font-weight:700}.muted{color:var(--muted);font-size:13px}
-.status{padding:10px;border-radius:9px;background:#eef6f0;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.listing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}.listing{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}
-.listing img{width:100%;height:175px;object-fit:cover;background:#e8efea}.listing .body{padding:12px}.price{color:var(--g);font-size:19px;font-weight:900}
-.listing h3{margin:5px 0;font-size:17px}.badge{font-size:11px;background:#e5f4ec;color:var(--gd);padding:3px 7px;border-radius:20px;font-weight:800}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button,.actions a{font-size:12px;padding:8px}
-.hidden{display:none!important}.modal{position:fixed;inset:0;background:#0008;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
-.modalbox{background:white;border-radius:15px;max-width:600px;width:100%;max-height:90vh;overflow:auto;padding:18px}.modalbox img{max-width:100%;max-height:300px;object-fit:contain}
-.small{font-size:12px}footer{text-align:center;padding:25px;color:var(--muted)}a{color:var(--g)}hr{border:0;border-top:1px solid var(--line);margin:15px 0}
-
-.terms-panel{padding:0;overflow:hidden}.terms-header{background:var(--g);color:#fff;padding:24px 18px;text-align:center}.terms-header h1{margin:0 0 5px;font-size:27px}.terms-header p{margin:0;color:#e6f4ee;font-size:14px}.terms-content{padding:22px;line-height:1.65;color:#24332d}.terms-content h2{color:var(--g);font-size:19px;margin:25px 0 8px}.terms-content h2:first-of-type{margin-top:12px}.terms-content p,.terms-content li{margin-top:7px}.terms-content ul{padding-left:22px}.terms-content .notice{background:#fff8df;border-left:4px solid var(--gold);padding:12px 14px;border-radius:7px}.terms-back{margin-top:22px;background:var(--g);color:#fff;border:0;padding:10px 16px;border-radius:8px;font-weight:bold}.terms-content a{color:var(--g)}@media(max-width:520px){.terms-content{padding:16px}.terms-header h1{font-size:23px}}
+:root{--g:#087f5b;--gd:#06543d;--deep:#043c2c;--gold:#f2c14e;--bg:#f5f8f6;--ink:#18231e;--muted:#68756e;--line:#dce5df;--white:#fff;--shadow:0 10px 30px #123b2610}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,.btn{border:0;border-radius:11px;padding:11px 15px;font:inherit;font-weight:750;cursor:pointer;background:var(--g);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .15s,background .15s}
+button:hover,.btn:hover{background:var(--gd);transform:translateY(-1px)}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+button.secondary{background:#e8f2ec;color:var(--gd)}button.secondary:hover{background:#d9ebe0}
+button.gold{background:var(--gold);color:#322600}button.danger{background:#b42318}
+header.site-header{background:var(--g);color:#fff;padding:13px max(16px,calc((100% - 1160px)/2));position:sticky;top:0;z-index:10;box-shadow:0 3px 14px #0002}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-weight:950;font-size:27px;letter-spacing:-1px;line-height:1}.brand span{color:var(--gold)}
+.tagline{margin:5px 0 0;font-size:12px;color:#e4f3ec}
+.header-note{font-size:12px;color:#e4f3ec;text-align:right}
+nav.main-nav{display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;margin-top:13px;padding-bottom:2px;scrollbar-width:thin}
+nav.main-nav button{white-space:nowrap;background:#ffffff18;color:#fff;border:1px solid #ffffff35;padding:8px 12px;font-size:13px}
+nav.main-nav button:hover,nav.main-nav button.active{background:#fff;color:var(--gd)}
+main{max-width:1160px;margin:22px auto;padding:0 16px}
+.section{min-height:40vh}.hidden{display:none!important}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.panel h2,.panel h3{margin:0 0 12px}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:clamp(24px,5vw,48px);margin-bottom:18px;color:#fff;background:linear-gradient(120deg,#064b37 0%,#087f5b 58%,#15966b 100%);box-shadow:0 15px 35px #07543c24}
+.hero:after{content:"";position:absolute;width:270px;height:270px;border:42px solid #ffffff12;border-radius:50%;right:-55px;top:-100px;pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:720px}
+.hero-kicker{display:inline-block;color:#2c260d;background:var(--gold);font-weight:850;font-size:11px;letter-spacing:.8px;text-transform:uppercase;padding:5px 10px;border-radius:30px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-1.5px;margin:15px 0 10px;max-width:650px}
+.hero p{color:#e5f4ed;max-width:560px;margin:0 0 20px}
+.search-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;background:#fff;padding:7px;border-radius:13px;max-width:690px;box-shadow:0 6px 20px #002b1c22}
+.search-panel input{border:0;box-shadow:none;padding:10px 12px;min-width:0}
+.search-panel button{min-width:105px}
+.hero-foot{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:#e5f4ed;font-size:12px}
+.hero-foot span{display:flex;align-items:center;gap:5px}
+.quick-categories{display:flex;gap:9px;overflow-x:auto;padding:2px 1px 12px;margin:0 0 16px;scrollbar-width:thin}
+.category-chip{flex:0 0 auto;background:#fff;border:1px solid var(--line);color:var(--ink);padding:11px 15px;border-radius:13px;box-shadow:0 3px 10px #123b2608;font-size:13px}
+.category-chip:hover,.category-chip.selected{background:#e8f4ed;color:var(--gd);border-color:#a9cfb8}
+.category-chip .emoji{font-size:19px;display:block;margin-bottom:3px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 2px 12px}
+.section-heading h2{margin:0;font-size:22px;letter-spacing:-.4px}
+.section-heading p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd8cf;border-radius:10px;background:#fff;font:inherit;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 3px #087f5b18}
+textarea{min-height:95px;resize:vertical}
+label{font-size:13px;font-weight:750}.muted{color:var(--muted);font-size:13px}
+.status{padding:11px 13px;border-radius:11px;background:#eaf4ed;color:var(--gd);margin:0 0 15px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.listing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:15px}
+.listing{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #123b2609;transition:transform .18s,box-shadow .18s;min-width:0}
+.listing:hover{transform:translateY(-3px);box-shadow:0 12px 25px #123b2615}
+.listing-media{height:185px;background:linear-gradient(135deg,#e6f0e9,#f7f8f6);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.listing-media img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-placeholder{text-align:center;color:#819087;font-size:13px}.photo-placeholder b{display:block;font-size:35px;font-weight:500;margin-bottom:3px}
+.listing .body{padding:13px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;background:#e5f4ec;color:var(--gd);padding:4px 8px;border-radius:30px;font-weight:850}
+.verified{background:#e8f2ff;color:#1456a0}
+.price{color:var(--g);font-size:20px;font-weight:950;margin-top:7px}
+.listing h3{margin:7px 0 3px;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+.listing .muted{margin:4px 0}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.actions button,.actions a{font-size:12px;padding:8px 10px}
+.listing .actions button{flex:1}
+.empty-state{background:#fff;border:1px dashed #c8d8ce;border-radius:16px;padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}
+.empty-state b{display:block;color:var(--ink);font-size:17px;margin-bottom:5px}
+.modal{position:fixed;inset:0;background:#0009;z-index:30;display:flex;align-items:center;justify-content:center;padding:14px}
+.modalbox{background:#fff;border-radius:18px;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:20px;box-shadow:0 20px 60px #0003}
+.modalbox img{width:100%;max-height:320px;object-fit:contain;background:#f1f4f2;border-radius:12px}
+.small{font-size:12px}
+footer{text-align:center;padding:30px 16px;color:var(--muted);font-size:13px}
+a{color:var(--g)}hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+.terms-panel{padding:0;overflow:hidden}.terms-header{background:var(--g);color:#fff;padding:24px 18px;text-align:center}.terms-header h1{margin:0 0 5px;font-size:27px}.terms-header p{margin:0;color:#e6f4ee;font-size:14px}.terms-content{padding:22px;line-height:1.65;color:#24332d}.terms-content h2{color:var(--g);font-size:19px;margin:25px 0 8px}.terms-content h2:first-of-type{margin-top:12px}.terms-content p,.terms-content li{margin-top:7px}.terms-content ul{padding-left:22px}.terms-content .notice{background:#fff8df;border-left:4px solid var(--gold);padding:12px 14px;border-radius:7px}.terms-back{margin-top:22px;background:var(--g);color:#fff;border:0;padding:10px 16px;border-radius:8px;font-weight:bold}
+@media(max-width:600px){main{margin:15px auto;padding:0 12px}.header-note{display:none}.hero{border-radius:17px;padding:25px 19px}.hero h1{font-size:34px}.search-panel{grid-template-columns:1fr}.search-panel button{width:100%}.listing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.listing-media{height:135px}.listing .body{padding:10px}.listing h3{font-size:14px}.price{font-size:18px}.listing .actions button{font-size:11px;padding:7px 6px}.panel{padding:14px}.terms-content{padding:16px}.terms-header h1{font-size:23px}}
+@media(max-width:370px){.listing-grid{grid-template-columns:1fr}.listing-media{height:190px}}
 </style>
 </head>
 <body>
-<header>
- <div class="brand">Zed<span>Link</span></div>
- <p>Zambia connects here · Buy, sell and discover across Zambia</p>
- <nav>
-  <button onclick="showSection('home')">Home</button><button onclick="showSection('account')">My Account</button>
-  <button onclick="showSection('sell')">Sell</button><button onclick="showSection('mine')">My Listings</button>
-  <button onclick="showSection('favourites')">Favourites</button><button onclick="showSection('terms')">Terms</button><button onclick="showSection('admin')">Admin</button>
+<header class="site-header">
+ <div class="header-top">
+  <div><div class="brand">Zed<span>Link</span></div><p class="tagline">Zambia connects here · Buy, sell and discover across Zambia</p></div>
+  <div class="header-note">Your marketplace, across Zambia 🇿🇲</div>
+ </div>
+ <nav class="main-nav">
+  <button class="active" onclick="showSection('home',this)">Home</button><button onclick="showSection('account',this)">My Account</button>
+  <button onclick="showSection('sell',this)">＋ Sell</button><button onclick="showSection('mine',this)">My Listings</button>
+  <button onclick="showSection('favourites',this)">♡ Favourites</button><button onclick="showSection('terms',this)">Terms</button><button onclick="showSection('admin',this)">Admin</button>
  </nav>
 </header>
 <main>
  <div id="globalStatus" class="status">Connecting to ZedLink…</div>
  <section id="home" class="section">
-  <div class="panel"><h2>Find it. Sell it. ZedLink it.</h2><div class="grid">
-   <div class="field"><label>Search listings</label><input id="search" placeholder="Search phones, land, cars…" oninput="renderListings()"></div>
-   <div class="field"><label>Category</label><select id="filterCategory" onchange="renderListings()"></select></div>
+  <div class="hero"><div class="hero-content">
+   <span class="hero-kicker">🇿🇲 Made for Zambia</span>
+   <h1>Find it. Sell it.<br>ZedLink it.</h1>
+   <p>Discover great deals from people and businesses across Zambia. From phones and fashion to vehicles, property and more.</p>
+   <div class="search-panel"><input id="search" aria-label="Search listings" placeholder="What are you looking for today?" oninput="renderListings()"><button onclick="document.getElementById('listingResults').scrollIntoView({behavior:'smooth'})">Search listings</button></div>
+   <div class="hero-foot"><span>✓ Browse local listings</span><span>✓ Connect with sellers</span><span>✓ No buyer fees from ZedLink</span></div>
+  </div></div>
+  <div class="section-heading"><div><h2>Explore categories</h2><p>Choose what you're looking for</p></div></div>
+  <div class="quick-categories" id="quickCategories">
+   <button class="category-chip selected" onclick="chooseCategory('')"><span class="emoji">🛍️</span>All items</button>
+   <button class="category-chip" onclick="chooseCategory('Phones')"><span class="emoji">📱</span>Phones</button>
+   <button class="category-chip" onclick="chooseCategory('Electronics')"><span class="emoji">💻</span>Electronics</button>
+   <button class="category-chip" onclick="chooseCategory('Fashion')"><span class="emoji">👕</span>Fashion</button>
+   <button class="category-chip" onclick="chooseCategory('Home')"><span class="emoji">🏠</span>Home</button>
+   <button class="category-chip" onclick="chooseCategory('Furniture')"><span class="emoji">🛋️</span>Furniture</button>
+   <button class="category-chip" onclick="chooseCategory('Vehicles')"><span class="emoji">🚗</span>Vehicles</button>
+   <button class="category-chip" onclick="chooseCategory('Property')"><span class="emoji">🏡</span>Property</button>
+   <button class="category-chip" onclick="chooseCategory('Agriculture')"><span class="emoji">🌾</span>Agriculture</button>
+   <button class="category-chip" onclick="chooseCategory('Other')"><span class="emoji">✨</span>Other</button>
+  </div>
+  <div class="section-heading"><div><h2>Discover listings</h2><p id="resultCount">Find something you'll love</p></div></div>
+  <div class="panel"><div class="grid">
+   <div class="field"><label>Search listings</label><input id="searchFilter" placeholder="Search phones, land, cars…" oninput="syncSearch(this)"></div>
+   <div class="field"><label>Category</label><select id="filterCategory" onchange="updateCategoryChips();renderListings()"></select></div>
    <div class="field"><label>Province</label><select id="filterProvince" onchange="renderListings()"></select></div>
-   <div class="field"><label>Sort</label><select id="sortListings" onchange="renderListings()"><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+   <div class="field"><label>Sort by</label><select id="sortListings" onchange="renderListings()"><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
   </div></div>
   <div id="listingResults" class="listing-grid"></div>
  </section>
@@ -85,75 +160,24 @@ textarea{min-height:90px}label{font-size:13px;font-weight:700}.muted{color:var(-
 
  <section id="terms" class="section hidden">
   <div class="panel terms-panel">
-   <header class="terms-header"><h1>ZedLink — Terms of Use</h1><p>Zambia connects here</p></header>
+   <div class="terms-header"><h1>ZedLink — Terms of Use</h1><p>Zambia connects here</p></div>
    <div class="terms-content"><p><strong>Last updated:</strong> 1 December 2026</p>
     <p>Welcome to ZedLink. These Terms of Use explain the basic rules for accessing and using the ZedLink marketplace. By creating an account, browsing listings, or using the site, you agree to these terms. If you do not agree, please do not use ZedLink.</p>
-
-    <h2>1. What ZedLink does</h2>
-    <p>ZedLink is an online marketplace intended to help people in Zambia discover listings and connect with buyers and sellers. ZedLink provides a platform for users to publish listings and communicate. Unless expressly stated otherwise, ZedLink is not the seller, buyer, agent, broker, or party to transactions between users.</p>
-
-    <h2>2. Accounts and account security</h2>
-    <ul>
-      <li>You must provide information that is accurate and keep your account details up to date.</li>
-      <li>You are responsible for activity carried out through your account and for keeping your password secure.</li>
-      <li>Do not share your password or verification codes. Contact ZedLink if you believe your account has been accessed without permission.</li>
-      <li>You must not create accounts to impersonate another person or mislead other users.</li>
-    </ul>
-
-    <h2>3. Rules for listings</h2>
-    <p>You may only post listings that you are authorised to offer. Listing descriptions, prices, locations, photos, availability, and contact details must be truthful and not misleading. You must have the right to use any photos or other material you upload.</p>
-    <p>Do not post illegal goods or services, stolen or counterfeit items, fraudulent offers, prohibited items, or content that infringes another person's rights. Do not post duplicate, deceptive, abusive, or irrelevant listings. ZedLink may remove or restrict listings that appear to breach these terms or applicable law.</p>
-
-    <h2>4. Buyer responsibilities</h2>
-    <ul>
-      <li>Check the item, ownership, condition, price, location, and seller details before agreeing to buy or rent.</li>
-      <li>Ask questions and arrange safe, appropriate inspections where relevant.</li>
-      <li>Do not send money until you are comfortable that the offer and seller are genuine.</li>
-      <li>Keep records of communications and payment arrangements.</li>
-    </ul>
-
-    <h2>5. Seller responsibilities</h2>
-    <ul>
-      <li>Describe items and properties accurately, including defects or important limitations.</li>
-      <li>Only advertise items, property, vehicles, land, or services you are legally entitled to offer.</li>
-      <li>Respond honestly to enquiries and update or remove listings that are no longer available.</li>
-      <li>Do not request or collect another person's passwords, PINs, or one-time security codes.</li>
-    </ul>
-
-    <h2>6. Payments and transactions</h2>
-    <p>Unless a specific ZedLink feature clearly says otherwise, buyers and sellers arrange payment directly with each other. ZedLink does not collect, hold, transfer, guarantee, or verify payments between users. ZedLink is not responsible for payment disputes, non-delivery, counterfeit goods, or a party failing to complete a transaction.</p>
-    <p>Never disclose your MTN Mobile Money PIN, banking PIN, password, or one-time code to anyone. Verify payment in your own official account before releasing goods or property access. Be cautious of payment screenshots and messages claiming that a payment is pending.</p>
-
-    <h2>7. Communication and personal safety</h2>
-    <p>Use care when communicating with people you meet through the marketplace. Avoid sharing unnecessary personal or financial information. When meeting someone, consider a public place, tell someone you trust, and do not attend a meeting if you feel unsafe. Report suspicious behaviour through the reporting feature where available.</p>
-
-    <h2>8. Seller profiles and verification</h2>
-    <p>Profile information is supplied by users. A verified badge, where displayed, indicates only that ZedLink has applied its current verification process to that profile. It is not a guarantee of a person's identity, honesty, solvency, ownership, product quality, or transaction safety. Buyers should make their own checks.</p>
-
-    <h2>9. Reviews and reports</h2>
-    <p>Reviews must be based on genuine experiences and must not contain threats, harassment, private information, false statements, or abusive content. Reports should be made honestly and in good faith. ZedLink may review reports and take action, but does not promise to investigate or resolve every dispute.</p>
-
-    <h2>10. Prohibited conduct</h2>
-    <p>You must not misuse the site, interfere with its operation, attempt unauthorised access, upload malicious code, scrape data without permission, manipulate reviews, spam users, harass others, or use ZedLink for fraud or any unlawful purpose.</p>
-
-    <h2>11. Privacy</h2>
-    <p>ZedLink uses information you provide, such as account, profile, listing, and contact details, to operate the marketplace and its features. Some information you choose to add to a public listing or seller profile may be visible to other visitors. Do not publish information you do not want made public.</p>
-    <p>ZedLink may rely on service providers, including hosting, authentication, database, and image-storage providers, to operate the site. Their services may process information on ZedLink's behalf under their own terms and privacy practices. You should review those providers' notices where appropriate.</p>
-    <p>Take care when sharing another person's information. ZedLink may retain or disclose information where reasonably necessary to operate the service, protect users, address abuse, comply with legal obligations, or enforce these terms. Contact ZedLink through the contact details made available on the website for privacy questions or requests.</p>
-
-    <h2>12. Intellectual property and user content</h2>
-    <p>You retain rights you have in content you upload. By posting content, you give ZedLink permission to host, store, display, and use it as reasonably necessary to operate, promote, and improve the marketplace. You confirm that you have the rights needed to grant this permission. ZedLink's name, branding, and site design may not be copied or used without permission.</p>
-
-    <h2>13. Availability and disclaimers</h2>
-    <p>ZedLink is provided on an “as available” basis. We do not guarantee uninterrupted access, error-free operation, the accuracy of user listings, or that a listing or user will remain available. To the extent permitted by applicable law, ZedLink disclaims warranties that are not expressly stated in these terms.</p>
-
-    <h2>14. Liability and indemnity</h2>
-    <p>To the extent permitted by applicable law, ZedLink is not liable for losses arising from dealings between users, inaccurate user content, payment arrangements, goods or services offered by users, or temporary service interruptions. Nothing in these terms excludes liability that cannot lawfully be excluded. You are responsible for losses or claims caused by your breach of these terms or misuse of the service, to the extent permitted by law.</p>
-
-    <h2>15. Suspension, changes, and applicable law</h2>
-    <p>ZedLink may remove content, suspend accounts, or restrict access where reasonably necessary to protect users, maintain the service, or address a breach of these terms. We may update these terms from time to time by publishing a revised version on this page. Continued use after an update means you accept the revised terms.</p>
-    <p>These terms are intended for use of ZedLink in Zambia and are subject to the applicable laws of Zambia. Any dispute will be handled by the courts or other bodies with lawful jurisdiction, subject to applicable consumer and other legal protections.</p>
-
+    <h2>1. What ZedLink does</h2><p>ZedLink is an online marketplace intended to help people in Zambia discover listings and connect with buyers and sellers. ZedLink provides a platform for users to publish listings and communicate. Unless expressly stated otherwise, ZedLink is not the seller, buyer, agent, broker, or party to transactions between users.</p>
+    <h2>2. Accounts and account security</h2><ul><li>You must provide information that is accurate and keep your account details up to date.</li><li>You are responsible for activity carried out through your account and for keeping your password secure.</li><li>Do not share your password or verification codes. Contact ZedLink if you believe your account has been accessed without permission.</li><li>You must not create accounts to impersonate another person or mislead other users.</li></ul>
+    <h2>3. Rules for listings</h2><p>You may only post listings that you are authorised to offer. Listing descriptions, prices, locations, photos, availability, and contact details must be truthful and not misleading. You must have the right to use any photos or other material you upload.</p><p>Do not post illegal goods or services, stolen or counterfeit items, fraudulent offers, prohibited items, or content that infringes another person's rights. Do not post duplicate, deceptive, abusive, or irrelevant listings. ZedLink may remove or restrict listings that appear to breach these terms or applicable law.</p>
+    <h2>4. Buyer responsibilities</h2><ul><li>Check the item, ownership, condition, price, location, and seller details before agreeing to buy or rent.</li><li>Ask questions and arrange safe, appropriate inspections where relevant.</li><li>Do not send money until you are comfortable that the offer and seller are genuine.</li><li>Keep records of communications and payment arrangements.</li></ul>
+    <h2>5. Seller responsibilities</h2><ul><li>Describe items and properties accurately, including defects or important limitations.</li><li>Only advertise items, property, vehicles, land, or services you are legally entitled to offer.</li><li>Respond honestly to enquiries and update or remove listings that are no longer available.</li><li>Do not request or collect another person's passwords, PINs, or one-time security codes.</li></ul>
+    <h2>6. Payments and transactions</h2><p>Unless a specific ZedLink feature clearly says otherwise, buyers and sellers arrange payment directly with each other. ZedLink does not collect, hold, transfer, guarantee, or verify payments between users. ZedLink is not responsible for payment disputes, non-delivery, counterfeit goods, or a party failing to complete a transaction.</p><p>Never disclose your MTN Mobile Money PIN, banking PIN, password, or one-time code to anyone. Verify payment in your own official account before releasing goods or property access. Be cautious of payment screenshots and messages claiming that a payment is pending.</p>
+    <h2>7. Communication and personal safety</h2><p>Use care when communicating with people you meet through the marketplace. Avoid sharing unnecessary personal or financial information. When meeting someone, consider a public place, tell someone you trust, and do not attend a meeting if you feel unsafe. Report suspicious behaviour through the reporting feature where available.</p>
+    <h2>8. Seller profiles and verification</h2><p>Profile information is supplied by users. A verified badge, where displayed, indicates only that ZedLink has applied its current verification process to that profile. It is not a guarantee of a person's identity, honesty, solvency, ownership, product quality, or transaction safety. Buyers should make their own checks.</p>
+    <h2>9. Reviews and reports</h2><p>Reviews must be based on genuine experiences and must not contain threats, harassment, private information, false statements, or abusive content. Reports should be made honestly and in good faith. ZedLink may review reports and take action, but does not promise to investigate or resolve every dispute.</p>
+    <h2>10. Prohibited conduct</h2><p>You must not misuse the site, interfere with its operation, attempt unauthorised access, upload malicious code, scrape data without permission, manipulate reviews, spam users, harass others, or use ZedLink for fraud or any unlawful purpose.</p>
+    <h2>11. Privacy</h2><p>ZedLink uses information you provide, such as account, profile, listing, and contact details, to operate the marketplace and its features. Some information you choose to add to a public listing or seller profile may be visible to other visitors. Do not publish information you do not want made public.</p><p>ZedLink may rely on service providers, including hosting, authentication, database, and image-storage providers, to operate the site. Their services may process information on ZedLink's behalf under their own terms and privacy practices. You should review those providers' notices where appropriate.</p><p>Take care when sharing another person's information. ZedLink may retain or disclose information where reasonably necessary to operate the service, protect users, address abuse, comply with legal obligations, or enforce these terms. Contact ZedLink through the contact details made available on the website for privacy questions or requests.</p>
+    <h2>12. Intellectual property and user content</h2><p>You retain rights you have in content you upload. By posting content, you give ZedLink permission to host, store, display, and use it as reasonably necessary to operate, promote, and improve the marketplace. You confirm that you have the rights needed to grant this permission. ZedLink's name, branding, and site design may not be copied or used without permission.</p>
+    <h2>13. Availability and disclaimers</h2><p>ZedLink is provided on an “as available” basis. We do not guarantee uninterrupted access, error-free operation, the accuracy of user listings, or that a listing or user will remain available. To the extent permitted by applicable law, ZedLink disclaims warranties that are not expressly stated in these terms.</p>
+    <h2>14. Liability and indemnity</h2><p>To the extent permitted by applicable law, ZedLink is not liable for losses arising from dealings between users, inaccurate user content, payment arrangements, goods or services offered by users, or temporary service interruptions. Nothing in these terms excludes liability that cannot lawfully be excluded. You are responsible for losses or claims caused by your breach of these terms or misuse of the service, to the extent permitted by law.</p>
+    <h2>15. Suspension, changes, and applicable law</h2><p>ZedLink may remove content, suspend accounts, or restrict access where reasonably necessary to protect users, maintain the service, or address a breach of these terms. We may update these terms from time to time by publishing a revised version on this page. Continued use after an update means you accept the revised terms.</p><p>These terms are intended for use of ZedLink in Zambia and are subject to the applicable laws of Zambia. Any dispute will be handled by the courts or other bodies with lawful jurisdiction, subject to applicable consumer and other legal protections.</p>
     <p class="notice"><strong>Important:</strong> ZedLink is a connection platform, not a guarantee that a buyer, seller, listing, product, property, or payment is genuine. Always make your own checks and protect your personal and financial information.</p>
     <button class="terms-back" type="button" onclick="showSection('home')">← Back to ZedLink</button>
    </div>
@@ -179,7 +203,7 @@ const CLOUDINARY_CLOUD="wwiiwwad",CLOUDINARY_PRESET="zedlink_upload",CLOUDINARY_
 const ADMIN_UID="CJN0ZRzlSkbAKfa3BAwIPMD2FOA2";
 const C={products:"Product",reports:"Report",reviews:"Review",profiles:"Seller profile",users:"Users",favourites:"Favourites"};
 const categories=["Phones","Electronics","Fashion","Home","Furniture","Vehicles","Property","Agriculture","Other"];
-const provinces=["Central","Copperbelt","Eastern","Luapula","Eastern","Lusaka","Muchinga","Northern","North-Western","Southern","Western"];
+const provinces=["Central","Copperbelt","Eastern","Luapula","Lusaka","Muchinga","Northern","North-Western","Southern","Western"];
 let auth,db,currentUser=null,listings=[],profiles={},ownProfile={},adminBusy=false;
 const $=id=>document.getElementById(id);
 const stamp=()=>firebase.firestore.FieldValue.serverTimestamp();
@@ -187,7 +211,10 @@ function status(s){$("globalStatus").textContent=s}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function money(v){return "K"+Number(v||0).toLocaleString("en-ZM",{maximumFractionDigits:2})}
 function fillSelect(id,items,first){const e=$(id);e.innerHTML=(first?`<option value="">${esc(first)}</option>`:"")+[...new Set(items)].map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}
-function showSection(id){document.querySelectorAll(".section").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");if(id==="mine")renderMine();if(id==="favourites")renderFavourites();if(id==="admin")loadAdmin()}
+function showSection(id,button){document.querySelectorAll(".section").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.querySelectorAll("nav.main-nav button").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active");else{const b=[...document.querySelectorAll("nav.main-nav button")].find(x=>x.getAttribute("onclick")?.includes("'"+id+"'"));if(b)b.classList.add("active")}if(id==="mine")renderMine();if(id==="favourites")renderFavourites();if(id==="admin")loadAdmin();window.scrollTo({top:0,behavior:"smooth"})}
+function syncSearch(input){$("search").value=input.value;renderListings()}
+function chooseCategory(cat){$("filterCategory").value=cat;$("search").value="";$("searchFilter").value="";updateCategoryChips();renderListings();$("listingResults").scrollIntoView({behavior:"smooth",block:"start"})}
+function updateCategoryChips(){const cat=$("filterCategory").value;document.querySelectorAll(".category-chip").forEach(b=>b.classList.toggle("selected",b.getAttribute("onclick")?.includes("'"+cat+"'")||(cat===""&&b.getAttribute("onclick")?.includes("chooseCategory('')"))))}
 function favIds(){try{return JSON.parse(localStorage.getItem("zedlink_favs")||"[]")}catch{return []}}
 function setFav(id){let a=favIds();a=a.includes(id)?a.filter(x=>x!==id):[...a,id];localStorage.setItem("zedlink_favs",JSON.stringify(a));renderListings();renderFavourites()}
 function itemTitle(x){return x.Name||x.name||x.title||"Untitled listing"}
@@ -198,32 +225,32 @@ function itemCategory(x){return x.Category||x.category||"Other"}
 function itemDescription(x){return x.Description||x.description||""}
 function itemDate(x){return x.Createdat||x.createdAt||null}
 function timeOf(x){const v=itemDate(x);return v?.toMillis?v.toMillis():v?.seconds?v.seconds*1000:new Date(v||0).getTime()||0}
-function card(x,owner=false){const saved=favIds().includes(x.id),img=itemImage(x);return `<article class="listing">${img?`<img src="${esc(img)}" alt="${esc(itemTitle(x))}" onerror="this.style.display='none'">`:""}<div class="body"><span class="badge">${esc(itemCategory(x))}</span><h3>${esc(itemTitle(x))}</h3><div class="price">${money(x.Price??x.price)}</div><p class="muted">${esc(itemLocation(x))}</p><div class="actions"><button onclick="openListing('${x.id}')">View details</button><button class="secondary" onclick="setFav('${x.id}')">${saved?"♥ Saved":"♡ Save"}</button>${owner?`<button class="secondary" onclick="editListing('${x.id}')">Edit</button><button class="danger" onclick="deleteListing('${x.id}')">Delete</button>`:""}</div></div></article>`}
-function renderListings(){const q=($("search").value||"").toLowerCase(),cat=$("filterCategory").value,prov=$("filterProvince").value,sort=$("sortListings").value;let a=listings.filter(x=>(!q||[itemTitle(x),itemDescription(x),itemCategory(x),itemLocation(x)].join(" ").toLowerCase().includes(q))&&(!cat||itemCategory(x)===cat)&&(!prov||itemLocation(x)===prov));if(sort==="low")a.sort((x,y)=>Number(x.Price??x.price)-Number(y.Price??y.price));else if(sort==="high")a.sort((x,y)=>Number(y.Price??y.price)-Number(x.Price??x.price));else a.sort((x,y)=>timeOf(y)-timeOf(x));$("listingResults").innerHTML=a.length?a.map(x=>card(x)).join(""):'<div class="panel">No listings found yet. Be the first to post!</div>'}
-function renderMine(){const a=listings.filter(x=>itemOwner(x)===currentUser?.uid);$("myListings").innerHTML=a.length?a.map(x=>card(x,true)).join(""):'<div class="panel">Your new listings will appear here. Older listings without a SellerId cannot be assigned to your account automatically.</div>'}
-function renderFavourites(){const ids=favIds(),a=listings.filter(x=>ids.includes(x.id));$("favListings").innerHTML=a.length?a.map(x=>card(x)).join(""):'<div class="panel">You have no saved listings yet.</div>'}
-function openListing(id){const x=listings.find(v=>v.id===id);if(!x)return;const uid=itemOwner(x),p=profiles[uid]||{},phone=String(p.Phone||p["Phone"]||x.WhatsApp||"").replace(/\D/g,""),wa=phone?`https://wa.me/${phone}?text=${encodeURIComponent("Hello, I'm interested in your ZedLink listing: "+itemTitle(x))}`:"#",img=itemImage(x);$("modalContent").innerHTML=`<button class="secondary" onclick="closeModal()">Close ×</button><h2>${esc(itemTitle(x))}</h2>${img?`<img src="${esc(img)}" alt="">`:""}<p class="price">${money(x.Price??x.price)}</p><p>${esc(itemDescription(x)||"No description provided for this older listing.")}</p><p class="muted">${esc(itemCategory(x))} · ${esc(itemLocation(x))}</p><hr><h3>Seller: ${esc(p["Display name"]||x.SellerName||"ZedLink seller")} ${p.Verified?'<span class="badge">Verified</span>':""}</h3><p>${esc(p.Bio||"")}</p><p>WhatsApp: ${esc(p.Phone||x.WhatsApp||"Not provided")}</p><p>MTN MoMo: ${esc(p["Mtn number"]||"Contact seller directly")}</p><div class="actions">${phone?`<a class="btn" href="${wa}" target="_blank" rel="noopener">WhatsApp seller</a>`:""}<button class="secondary" onclick="setFav('${x.id}')">Save favourite</button>${uid?`<button class="secondary" onclick="sellerReviews('${uid}')">Seller reviews</button>`:""}<button class="danger" onclick="reportListing('${x.id}')">Report listing</button></div><p class="small muted">ZedLink does not handle payment. Verify goods before paying and never share your Mobile Money PIN.</p>`;$("modal").classList.remove("hidden")}
+function card(x,owner=false){const saved=favIds().includes(x.id),img=itemImage(x),p=profiles[itemOwner(x)]||{},verified=!!p.Verified;return `<article class="listing"><div class="listing-media">${img?`<img src="${esc(img)}" alt="${esc(itemTitle(x))}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;photo-placeholder&quot;><b>▧</b>Photo unavailable</div>'">`:'<div class="photo-placeholder"><b>▧</b>No photo added</div>'}</div><div class="body"><span class="badge">${esc(itemCategory(x))}</span>${verified?'<span class="badge verified">✓ Verified seller</span>':""}<h3>${esc(itemTitle(x))}</h3><div class="price">${money(x.Price??x.price)}</div><p class="muted">📍 ${esc(itemLocation(x))}</p><div class="actions"><button onclick="openListing('${x.id}')">View details</button><button class="secondary" onclick="setFav('${x.id}')">${saved?"♥ Saved":"♡ Save"}</button>${owner?`<button class="secondary" onclick="editListing('${x.id}')">Edit</button><button class="danger" onclick="deleteListing('${x.id}')">Delete</button>`:""}</div></div></article>`}
+function renderListings(){if(!$("search"))return;const q=($("search").value||"").toLowerCase(),cat=$("filterCategory").value,prov=$("filterProvince").value,sort=$("sortListings").value;let a=listings.filter(x=>(!q||[itemTitle(x),itemDescription(x),itemCategory(x),itemLocation(x)].join(" ").toLowerCase().includes(q))&&(!cat||itemCategory(x)===cat)&&(!prov||itemLocation(x)===prov));if(sort==="low")a.sort((x,y)=>Number(x.Price??x.price)-Number(y.Price??y.price));else if(sort==="high")a.sort((x,y)=>Number(y.Price??y.price)-Number(x.Price??x.price));else a.sort((x,y)=>timeOf(y)-timeOf(x));$("resultCount").textContent=`${a.length} ${a.length===1?"listing":"listings"} found`;$("listingResults").innerHTML=a.length?a.map(x=>card(x)).join(""):'<div class="empty-state"><b>No listings found yet</b>Try another search or category, or be the first to post a listing.</div>'}
+function renderMine(){const a=listings.filter(x=>itemOwner(x)===currentUser?.uid);$("myListings").innerHTML=a.length?a.map(x=>card(x,true)).join(""):'<div class="empty-state"><b>Your seller dashboard is ready</b>Your new listings will appear here. Older listings without a SellerId cannot be assigned to your account automatically.</div>'}
+function renderFavourites(){const ids=favIds(),a=listings.filter(x=>ids.includes(x.id));$("favListings").innerHTML=a.length?a.map(x=>card(x)).join(""):'<div class="empty-state"><b>No favourites saved</b>Tap the Save button on a listing to keep it here on this device.</div>'}
+function openListing(id){const x=listings.find(v=>v.id===id);if(!x)return;const uid=itemOwner(x),p=profiles[uid]||{},phone=String(p.Phone||x.WhatsApp||"").replace(/\D/g,""),wa=phone?`https://wa.me/${phone}?text=${encodeURIComponent("Hello, I'm interested in your ZedLink listing: "+itemTitle(x))}`:"#",img=itemImage(x);$("modalContent").innerHTML=`<button class="secondary" onclick="closeModal()">Close ×</button><h2>${esc(itemTitle(x))}</h2>${img?`<img src="${esc(img)}" alt="">`:'<div class="empty-state">No product photo added</div>'}<p class="price">${money(x.Price??x.price)}</p><p>${esc(itemDescription(x)||"No description provided for this older listing.")}</p><p class="muted">${esc(itemCategory(x))} · ${esc(itemLocation(x))}</p><hr><h3>Seller: ${esc(p["Display name"]||x.SellerName||"ZedLink seller")} ${p.Verified?'<span class="badge verified">✓ Verified</span>':""}</h3><p>${esc(p.Bio||"")}</p><p>WhatsApp: ${esc(p.Phone||x.WhatsApp||"Not provided")}</p><p>MTN MoMo: ${esc(p["Mtn number"]||"Contact seller directly")}</p><div class="actions">${phone?`<a class="btn" href="${wa}" target="_blank" rel="noopener">WhatsApp seller</a>`:""}<button class="secondary" onclick="setFav('${x.id}')">Save favourite</button>${uid?`<button class="secondary" onclick="sellerReviews('${uid}')">Seller reviews</button>`:""}<button class="danger" onclick="reportListing('${x.id}')">Report listing</button></div><p class="small muted">ZedLink does not handle payment. Verify goods before paying and never share your Mobile Money PIN.</p>`;$("modal").classList.remove("hidden")}
 function closeModal(){$("modal").classList.add("hidden")}
 async function registerUser(){try{const email=$("authEmail").value.trim(),pw=$("authPassword").value;if(!email)throw Error("Enter your email address.");if(pw.length<6)throw Error("Use a password with at least 6 characters.");await auth.createUserWithEmailAndPassword(email,pw);status("Account created. You're signed in.")}catch(e){status(e.message)}}
 async function loginUser(){try{await auth.signInWithEmailAndPassword($("authEmail").value.trim(),$("authPassword").value);status("Signed in successfully.")}catch(e){status(e.message)}}
 async function resetPassword(){try{const email=$("authEmail").value.trim();if(!email)throw Error("Enter your email address first.");await auth.sendPasswordResetEmail(email);status("Password reset email sent, if that address is registered.")}catch(e){status(e.message)}}
 async function logoutUser(){try{await auth.signOut()}catch(e){status(e.message)}}
-function profileToForm(p){$("profileName").value=p["Display name"]||"";$("profilePhone").value=p.Phone||"";$("profileMomo").value=p["Mtn number"]||"";$("profileProvince").value=p.Province||"";$("profileBio").value=p.Bio||"";$("profileBadge").innerHTML=p.Verified?'<span class="badge">Verified seller</span>':""}
+function profileToForm(p){$("profileName").value=p["Display name"]||"";$("profilePhone").value=p.Phone||"";$("profileMomo").value=p["Mtn number"]||"";$("profileProvince").value=p.Province||"";$("profileBio").value=p.Bio||"";$("profileBadge").innerHTML=p.Verified?'<span class="badge verified">✓ Verified seller</span>':""}
 async function loadProfile(){if(!currentUser)return;try{const d=await db.collection(C.profiles).doc(currentUser.uid).get();ownProfile=d.exists?d.data():{};profileToForm(ownProfile)}catch(e){status("Profile could not load: "+e.message)}}
 async function saveProfile(){if(!currentUser)return status("Please sign in first.");try{const data={"Display name":$("profileName").value.trim(),Phone:$("profilePhone").value.trim(),"Mtn number":$("profileMomo").value.trim(),Province:$("profileProvince").value,Bio:$("profileBio").value.trim(),Updatedat:stamp()};await db.collection(C.profiles).doc(currentUser.uid).set(data,{merge:true});ownProfile={...ownProfile,...data};status("Profile saved successfully.")}catch(e){status("Could not save profile: "+e.message)}}
 async function uploadImage(file){if(!file)return "";if(file.size>5*1024*1024)throw Error("Photo must be 5 MB or smaller.");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw Error("Choose a JPG, PNG or WEBP image.");const data=new FormData();data.append("file",file);data.append("upload_preset",CLOUDINARY_PRESET);data.append("folder",CLOUDINARY_FOLDER);const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`,{method:"POST",body:data});const j=await r.json();if(!r.ok)throw Error(j.error?.message||"Image upload failed.");return j.secure_url}
-async function saveListing(e){e.preventDefault();if(!currentUser)return status("Please sign in before posting.");try{status("Saving listing…");const id=$("editListingId").value,file=$("productImage").files[0],old=listings.find(x=>x.id===id);if(id&&(!old||itemOwner(old)!==currentUser.uid))throw Error("You can only edit listings created under your account. Older products without SellerId can only be managed by the administrator.");const title=$("listingTitle").value.trim(),price=Number($("listingPrice").value);if(!title||title.length>60)throw Error("Listing title must be between 1 and 60 characters.");if(!Number.isFinite(price)||price<=0)throw Error("Price must be greater than zero.");const imageUrl=file?await uploadImage(file):(old?itemImage(old):"");const data={Name:title,Location:$("listingProvince").value,Province:$("listingProvince").value,Price:price,Category:$("listingCategory").value,Description:$("listingDescription").value.trim(),ImageUrl:imageUrl,SellerId:currentUser.uid,WhatsApp:ownProfile.Phone||"",Updatedat:stamp()};if(!data.Description)throw Error("Please enter a description.");if(id){await db.collection(C.products).doc(id).update(data)}else{data.Createdat=stamp();await db.collection(C.products).add(data)}resetListingForm();status("Listing saved successfully.");showSection("mine")}catch(e){status("Listing not saved: "+e.message)}}
+async function saveListing(e){e.preventDefault();if(!currentUser)return status("Please sign in before posting.");try{status("Saving listing…");const id=$("editListingId").value,file=$("productImage").files[0],old=listings.find(x=>x.id===id);if(id&&(!old||itemOwner(old)!==currentUser.uid))throw Error("You can only edit listings created under your account. Older listings without SellerId can only be managed by the administrator.");const title=$("listingTitle").value.trim(),price=Number($("listingPrice").value);if(!title||title.length>60)throw Error("Listing title must be between 1 and 60 characters.");if(!Number.isFinite(price)||price<=0)throw Error("Price must be greater than zero.");const imageUrl=file?await uploadImage(file):(old?itemImage(old):"");const data={Name:title,Location:$("listingProvince").value,Province:$("listingProvince").value,Price:price,Category:$("listingCategory").value,Description:$("listingDescription").value.trim(),ImageUrl:imageUrl,SellerId:currentUser.uid,WhatsApp:ownProfile.Phone||"",Updatedat:stamp()};if(!data.Description)throw Error("Please enter a description.");if(id){await db.collection(C.products).doc(id).update(data)}else{data.Createdat=stamp();await db.collection(C.products).add(data)}resetListingForm();status("Listing saved successfully.");showSection("mine")}catch(e){status("Listing not saved: "+e.message)}}
 function resetListingForm(){$("listingForm").reset();$("editListingId").value=""}
 function editListing(id){const x=listings.find(v=>v.id===id);if(!x||itemOwner(x)!==currentUser?.uid)return;showSection("sell");$("editListingId").value=id;$("listingTitle").value=itemTitle(x);$("listingPrice").value=x.Price??x.price;$("listingCategory").value=itemCategory(x);$("listingProvince").value=x.Province||x.Location||"";$("listingDescription").value=itemDescription(x);window.scrollTo(0,0)}
 async function deleteListing(id){if(!currentUser||!confirm("Delete this listing?"))return;try{const x=listings.find(v=>v.id===id);if(!x||itemOwner(x)!==currentUser.uid)throw Error("You can only delete listings owned by your account.");await db.collection(C.products).doc(id).delete();status("Listing deleted successfully.")}catch(e){status("Delete failed: "+e.message)}}
-async function reportListing(id){if(!currentUser)return status("Sign in to report a listing.");const reason=prompt("Briefly explain the issue with this listing:");if(!reason||!reason.trim())return;try{const x=listings.find(v=>v.id===id);await db.collection(C.reports).add({ListeningId:id,"Listening name":itemTitle(x||{}),Reason:reason.trim(),Status:"Open",Createdat:stamp(),ReportedBy:currentUser.uid});status("Report submitted for admin review.");closeModal()}catch(e){status("Report failed: "+e.message)}}
+async function reportListing(id){if(!currentUser)return status("Sign in to report a listing.");const reason=prompt("Briefly explain the issue with this listing:");if(!reason||!reason.trim())return;try{const x=listings.find(v=>v.id===id);await db.collection(C.reports).add({ListingId:id,"Listing name":itemTitle(x||{}),Reason:reason.trim(),Status:"Open",Createdat:stamp(),ReportedBy:currentUser.uid});status("Report submitted for admin review.");closeModal()}catch(e){status("Report failed: "+e.message)}}
 async function sellerReviews(uid){if(!uid)return;try{const snap=await db.collection(C.reviews).where("SellerId","==",uid).get(),rows=snap.docs.map(d=>d.data()),avg=rows.length?rows.reduce((s,r)=>s+Number(r.Rating||0),0)/rows.length:0;$("modalContent").innerHTML=`<button class="secondary" onclick="closeModal()">Close ×</button><h2>Seller feedback</h2><p>${rows.length?`Average: ${avg.toFixed(1)} / 5 (${rows.length} reviews)`:"No reviews yet."}</p>${rows.map(r=>`<div class="panel"><b>${"★".repeat(Math.max(0,Math.min(5,Number(r.Rating)||0)))}</b><p>${esc(r.Review||"")}</p></div>`).join("")}<hr><h3>Write a review</h3><p class="muted">You can review another seller, not your own account.</p><div class="field"><label>Rating (1–5)</label><select id="reviewRating"><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></div><textarea id="reviewComment" maxlength="500" placeholder="Your experience"></textarea><button onclick="submitReview('${uid}')">Submit review</button>`;$("modal").classList.remove("hidden")}catch(e){status("Reviews unavailable: "+e.message)}}
 async function submitReview(uid){if(!currentUser)return status("Sign in to review.");if(uid===currentUser.uid)return status("You cannot review your own profile.");try{const rating=Number($("reviewRating").value),review=$("reviewComment").value.trim();if(!Number.isInteger(rating)||rating<1||rating>5)throw Error("Choose a rating from 1 to 5.");if(review.length>500)throw Error("Review is too long.");const reviewId=uid+"_"+currentUser.uid,ref=db.collection(C.reviews).doc(reviewId),old=await ref.get();if(old.exists){await ref.update({Rating:rating,Review:review});}else{await ref.set({SellerId:uid,BuyerId:currentUser.uid,Rating:rating,Review:review,Createdat:stamp()});}status("Review saved successfully.");sellerReviews(uid)}catch(e){status("Review not saved: "+e.message)}}
-async function loadAdmin(){if(!currentUser||currentUser.uid!==ADMIN_UID){$("adminMessage").textContent="This area is restricted to the ZedLink administrator account.";$("adminStats").innerHTML="";$("adminReports").innerHTML="";$("adminListings").innerHTML="";$("adminProfiles").innerHTML="";return}if(adminBusy)return;adminBusy=true;$("adminMessage").textContent="Loading administrator data…";try{const [us,ps,rs,ls]=await Promise.all([db.collection(C.users).get(),db.collection(C.profiles).get(),db.collection(C.reports).get(),db.collection(C.products).get()]);const live=ls.docs.map(d=>({id:d.id,...d.data()})),allReports=rs.docs.map(d=>({id:d.id,...d.data()})),profileDocs=ps.docs;const openReports=allReports.filter(r=>String(r.Status||"Open").toLowerCase()==="open");$("adminMessage").textContent="Administrator access active. Existing products and records are being read from your original collections.";$("adminStats").innerHTML=`<div class="panel"><b>Registered users</b><h2>${us.size}</h2></div><div class="panel"><b>Product listings</b><h2>${ls.size}</h2></div><div class="panel"><b>Open reports</b><h2>${openReports.length}</h2></div>`;$("adminReports").innerHTML=`<div class="panel"><h3>Reported listings</h3>${allReports.length?allReports.map(r=>`<div class="panel"><b>${esc(r["Listening name"]||r.ListeningId||"Reported listing")}</b><p>${esc(r.Reason||"No reason supplied")}</p><p class="muted">Status: ${esc(r.Status||"Open")}</p>${String(r.Status||"Open").toLowerCase()==="open"?`<button onclick="resolveReport('${r.id}')">Mark reviewed</button>`:"<span class='badge'>Reviewed</span>"}</div>`).join(""):"<p>No reports submitted.</p>"}</div>`;$("adminListings").innerHTML=`<div class="panel"><h3>Manage products</h3>${live.length?live.map(x=>`<div class="panel"><b>${esc(itemTitle(x))}</b><p class="muted">${money(x.Price??x.price)} · ${esc(itemLocation(x))} ${itemOwner(x)?"· Seller-owned":"· Legacy product"}</p><button class="danger" onclick="adminDeleteListing('${x.id}')">Remove product</button></div>`).join(""):"<p>No products yet.</p>"}</div>`;$("adminProfiles").innerHTML=`<div class="panel"><h3>Seller verification</h3>${profileDocs.length?profileDocs.map(d=>{const p=d.data(),v=!!p.Verified;return `<div class="panel"><b>${esc(p["Display name"]||d.id)}</b><p class="muted">${esc(p.Phone||"No phone number")}</p>${v?'<span class="badge">Verified</span>':""}<button class="gold" onclick="verifySeller('${d.id}',${!v})">${v?"Remove badge":"Verify seller"}</button></div>`}).join(""):"<p>No seller profiles yet.</p>"}</div>`}catch(e){$("adminMessage").textContent="Admin data could not load: "+e.message;status("Admin loading error: "+e.message)}finally{adminBusy=false}}
+async function loadAdmin(){if(!currentUser||currentUser.uid!==ADMIN_UID){$("adminMessage").textContent="This area is restricted to the ZedLink administrator account.";$("adminStats").innerHTML="";$("adminReports").innerHTML="";$("adminListings").innerHTML="";$("adminProfiles").innerHTML="";return}if(adminBusy)return;adminBusy=true;$("adminMessage").textContent="Loading administrator data…";try{const [us,ps,rs,ls]=await Promise.all([db.collection(C.users).get(),db.collection(C.profiles).get(),db.collection(C.reports).get(),db.collection(C.products).get()]);const live=ls.docs.map(d=>({id:d.id,...d.data()})),allReports=rs.docs.map(d=>({id:d.id,...d.data()})),profileDocs=ps.docs;$("adminMessage").textContent="Administrator access active. Existing products and records are being read from your original collections.";$("adminStats").innerHTML=`<div class="panel"><b>Registered users</b><h2>${us.size}</h2></div><div class="panel"><b>Product listings</b><h2>${ls.size}</h2></div><div class="panel"><b>Open reports</b><h2>${allReports.filter(r=>String(r.Status||"Open").toLowerCase()==="open").length}</h2></div>`;$("adminReports").innerHTML=`<div class="panel"><h3>Reported listings</h3>${allReports.length?allReports.map(r=>`<div class="panel"><b>${esc(r["Listing name"]||r["Listening name"]||r.ListingId||r.ListeningId||"Reported listing")}</b><p>${esc(r.Reason||"No reason supplied")}</p><p class="muted">Status: ${esc(r.Status||"Open")}</p>${String(r.Status||"Open").toLowerCase()==="open"?`<button onclick="resolveReport('${r.id}')">Mark reviewed</button>`:"<span class='badge'>Reviewed</span>"}</div>`).join(""):"<p>No reports submitted.</p>"}</div>`;$("adminListings").innerHTML=`<div class="panel"><h3>Manage products</h3>${live.length?live.map(x=>`<div class="panel"><b>${esc(itemTitle(x))}</b><p class="muted">${money(x.Price??x.price)} · ${esc(itemLocation(x))} ${itemOwner(x)?"· Seller-owned":"· Legacy product"}</p><button class="danger" onclick="adminDeleteListing('${x.id}')">Remove product</button></div>`).join(""):"<p>No products yet.</p>"}</div>`;$("adminProfiles").innerHTML=`<div class="panel"><h3>Seller verification</h3>${profileDocs.length?profileDocs.map(d=>{const p=d.data(),v=!!p.Verified;return `<div class="panel"><b>${esc(p["Display name"]||d.id)}</b><p class="muted">${esc(p.Phone||"No phone number")}</p>${v?'<span class="badge verified">✓ Verified</span>':""}<button class="gold" onclick="verifySeller('${d.id}',${!v})">${v?"Remove badge":"Verify seller"}</button></div>`}).join(""):"<p>No seller profiles yet.</p>"}</div>`}catch(e){$("adminMessage").textContent="Admin data could not load: "+e.message;status("Admin loading error: "+e.message)}finally{adminBusy=false}}
 async function verifySeller(uid,value){if(currentUser?.uid!==ADMIN_UID)return status("Administrator access required.");try{await db.collection(C.profiles).doc(uid).set({Verified:value,"Verified at":stamp(),"Verified by":ADMIN_UID},{merge:true});status(value?"Seller verified.":"Verification removed.");await loadAdmin()}catch(e){status("Verification failed: "+e.message)}}
 async function resolveReport(id){if(currentUser?.uid!==ADMIN_UID)return status("Administrator access required.");try{await db.collection(C.reports).doc(id).update({Status:"Reviewed","Reviewed at":stamp(),"Reviewed by":ADMIN_UID});status("Report marked reviewed.");await loadAdmin()}catch(e){status("Could not update report: "+e.message)}}
 async function adminDeleteListing(id){if(currentUser?.uid!==ADMIN_UID)return status("Administrator access required.");if(!confirm("Admin: permanently remove this product?"))return;try{await db.collection(C.products).doc(id).delete();status("Product removed successfully.");await loadAdmin()}catch(e){status("Admin delete failed: "+e.message)}}
-function init(){fillSelect("filterCategory",categories,"All categories");fillSelect("listingCategory",categories,"Choose category");fillSelect("filterProvince",provinces,"All provinces");fillSelect("profileProvince",provinces,"Choose province");fillSelect("listingProvince",provinces,"Choose province");try{firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(async user=>{currentUser=user;ownProfile={};$("authStatus").textContent=user?`Signed in: ${user.email||user.uid}`:"Not signed in";if(user)await loadProfile();else{profileToForm({})}renderMine();if(!$("admin").classList.contains("hidden"))loadAdmin()});db.collection(C.products).onSnapshot(s=>{listings=s.docs.map(d=>({id:d.id,...d.data()}));renderListings();renderMine();renderFavourites()},e=>status("Products could not load: "+e.message));db.collection(C.profiles).onSnapshot(s=>{profiles={};s.docs.forEach(d=>profiles[d.id]=d.data())},e=>status("Seller profiles could not load: "+e.message));status("ZedLink connected to your existing Firebase collections.")}catch(e){status("Firebase setup error: "+e.message)}}
+function init(){fillSelect("filterCategory",categories,"All categories");fillSelect("listingCategory",categories,"Choose category");fillSelect("filterProvince",provinces,"All provinces");fillSelect("profileProvince",provinces,"Choose province");fillSelect("listingProvince",provinces,"Choose province");try{firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(async user=>{currentUser=user;ownProfile={};$("authStatus").textContent=user?`Signed in: ${user.email||user.uid}`:"Not signed in";if(user)await loadProfile();else{profileToForm({})}renderMine();if(!$("admin").classList.contains("hidden"))loadAdmin()});db.collection(C.products).onSnapshot(s=>{listings=s.docs.map(d=>({id:d.id,...d.data()}));renderListings();renderMine();renderFavourites()},e=>status("Products could not load: "+e.message));db.collection(C.profiles).onSnapshot(s=>{profiles={};s.docs.forEach(d=>profiles[d.id]=d.data());renderListings();renderMine()},e=>status("Seller profiles could not load: "+e.message));status("ZedLink connected to your existing Firebase collections.")}catch(e){status("Firebase setup error: "+e.message)}}
 init();
 </script>
 </body>
