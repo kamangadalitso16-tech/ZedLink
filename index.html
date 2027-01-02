@@ -6,12 +6,13 @@
 <meta name="theme-color" content="#087f5b">
 <meta name="description" content="ZedLink is Zambia's online marketplace. Buy and sell phones, electronics, vehicles, houses, plots, furniture, fashion and agricultural products across all 10 provinces.">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://kamangadalitso16-tech.github.io/ZedLink/">
+<link rel="canonical" href="https://zedlinkzambia.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ZedLink">
 <meta property="og:title" content="ZedLink Zambia Marketplace | Buy & Sell Across Zambia">
 <meta property="og:description" content="Buy and sell phones, electronics, vehicles, property, furniture, fashion and agricultural products across Zambia.">
-<meta property="og:url" content="https://kamangadalitso16-tech.github.io/ZedLink/">
+<meta property="og:url" content="https://zedlinkzambia.com/">
+<meta property="og:locale" content="en_ZM">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="ZedLink Zambia Marketplace | Buy & Sell Across Zambia">
 <meta name="twitter:description" content="Buy and sell products, property, vehicles and more across all 10 provinces of Zambia.">
@@ -22,14 +23,16 @@
   "@graph": [
     {
       "@type": "WebSite",
+      "@id": "https://zedlinkzambia.com/#website",
       "name": "ZedLink",
       "alternateName": "ZedLink Zambia",
-      "url": "https://kamangadalitso16-tech.github.io/ZedLink/"
+      "url": "https://zedlinkzambia.com/"
     },
     {
       "@type": "OnlineStore",
+      "@id": "https://zedlinkzambia.com/#store",
       "name": "ZedLink",
-      "url": "https://kamangadalitso16-tech.github.io/ZedLink/",
+      "url": "https://zedlinkzambia.com/",
       "description": "Zambia's online marketplace for products, property, vehicles, furniture, fashion and agricultural goods.",
       "areaServed": {
         "@type": "Country",
@@ -299,7 +302,7 @@ function itemDate(x){return x.Createdat||x.createdAt||null}
 function timeOf(x){const v=itemDate(x);return v?.toMillis?v.toMillis():v?.seconds?v.seconds*1000:new Date(v||0).getTime()||0}
 function card(x,owner=false){const saved=favIds().includes(x.id),img=itemImage(x),p=profiles[itemOwner(x)]||{},verified=!!p.Verified;return `<article class="listing"><div class="listing-media">${img?`<img src="${esc(img)}" alt="${esc(itemTitle(x))}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;photo-placeholder&quot;><b>▧</b>Photo unavailable</div>'">`:'<div class="photo-placeholder"><b>▧</b>No photo added</div>'}</div><div class="body"><span class="badge">${esc(itemCategory(x))}</span>${verified?'<span class="badge verified">✓ Verified seller</span>':""}<h3>${esc(itemTitle(x))}</h3><div class="price">${money(x.Price??x.price)}</div><p class="muted">📍 ${esc(itemLocation(x))}</p><div class="actions"><button onclick="openListing('${x.id}')">View details</button><button class="secondary" onclick="setFav('${x.id}')">${saved?"♥ Saved":"♡ Save"}</button>${owner?`<button class="secondary" onclick="editListing('${x.id}')">Edit</button><button class="danger" onclick="deleteListing('${x.id}')">Delete</button>`:""}</div></div></article>`}
 function renderListings(){if(!$("search"))return;const q=($("search").value||"").toLowerCase(),cat=$("filterCategory").value,prov=$("filterProvince").value,sort=$("sortListings").value;let a=listings.filter(x=>(!q||[itemTitle(x),itemDescription(x),itemCategory(x),itemLocation(x)].join(" ").toLowerCase().includes(q))&&(!cat||itemCategory(x)===cat)&&(!prov||itemLocation(x)===prov));if(sort==="low")a.sort((x,y)=>Number(x.Price??x.price)-Number(y.Price??y.price));else if(sort==="high")a.sort((x,y)=>Number(y.Price??y.price)-Number(x.Price??x.price));else a.sort((x,y)=>timeOf(y)-timeOf(x));$("resultCount").textContent=`${a.length} ${a.length===1?"listing":"listings"} found`;$("listingResults").innerHTML=a.length?a.map(x=>card(x)).join(""):'<div class="empty-state"><b>No listings found yet</b>Try another search or category, or be the first to post a listing.</div>'}
-function renderMine(){const a=listings.filter(x=>itemOwner(x)===currentUser?.uid);$("myListings").innerHTML=a.length?a.map(x=>card(x,true)).join(""):'<div class="empty-state"><b>Your seller dashboard is ready</b>Your new listings will appear here. Older listings without a SellerId cannot be assigned to your account automatically.</div>'}
+function renderMine(){const a=listings.filter(x=>itemOwner(x)===currentUser?.uid);$("myListings").innerHTML=a.length?a.map(x=>card(x,true)).join(""):'<div class="empty-state"><b>Your seller dashboard is ready</b>Your new listings will appear here. Older listings without SellerId cannot be assigned to your account automatically.</div>'}
 function renderFavourites(){const ids=favIds(),a=listings.filter(x=>ids.includes(x.id));$("favListings").innerHTML=a.length?a.map(x=>card(x)).join(""):'<div class="empty-state"><b>No favourites saved</b>Tap the Save button on a listing to keep it here on this device.</div>'}
 function openListing(id){const x=listings.find(v=>v.id===id);if(!x)return;const uid=itemOwner(x),p=profiles[uid]||{},phone=String(p.Phone||x.WhatsApp||"").replace(/\D/g,""),wa=phone?`https://wa.me/${phone}?text=${encodeURIComponent("Hello, I'm interested in your ZedLink listing: "+itemTitle(x))}`:"#",img=itemImage(x);$("modalContent").innerHTML=`<button class="secondary" onclick="closeModal()">Close ×</button><h2>${esc(itemTitle(x))}</h2>${img?`<img src="${esc(img)}" alt="">`:'<div class="empty-state">No product photo added</div>'}<p class="price">${money(x.Price??x.price)}</p><p>${esc(itemDescription(x)||"No description provided for this older listing.")}</p><p class="muted">${esc(itemCategory(x))} · ${esc(itemLocation(x))}</p><hr><h3>Seller: ${esc(p["Display name"]||x.SellerName||"ZedLink seller")} ${p.Verified?'<span class="badge verified">✓ Verified</span>':""}</h3><p>${esc(p.Bio||"")}</p><p>WhatsApp: ${esc(p.Phone||x.WhatsApp||"Not provided")}</p><p>MTN MoMo: ${esc(p["Mtn number"]||"Contact seller directly")}</p><div class="actions">${phone?`<a class="btn" href="${wa}" target="_blank" rel="noopener">WhatsApp seller</a>`:""}<button class="secondary" onclick="setFav('${x.id}')">Save favourite</button>${uid?`<button class="secondary" onclick="sellerReviews('${uid}')">Seller reviews</button>`:""}<button class="danger" onclick="reportListing('${x.id}')">Report listing</button></div><p class="small muted">ZedLink does not handle payment. Verify goods before paying and never share your Mobile Money PIN.</p>`;$("modal").classList.remove("hidden")}
 function closeModal(){$("modal").classList.add("hidden")}
